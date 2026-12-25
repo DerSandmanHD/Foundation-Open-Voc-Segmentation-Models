@@ -121,8 +121,8 @@ Bild intern als Ein-Frame-Sequenz. Logs werden als `sam3_smoke.JOBID.out` und
 Wenn das Projekt auf dem Cluster anders heißt:
 
 ```bash
-export SAM3_PROJECT_ROOT=/home/eker/PFAD/ZUM/PROJEKT
-sbatch sam3_smoke.sbatch --image /home/eker/pfad/testbild.png --prompt "lungs"
+export SAM3_PROJECT_ROOT=${HOME}/PFAD/ZUM/PROJEKT
+sbatch sam3_smoke.sbatch --image ${HOME}/pfad/testbild.png --prompt "lungs"
 ```
 
 ## 5. NIH-Benchmark
@@ -214,7 +214,7 @@ Der gesamte Sweep läuft mit:
 
 ```bash
 cd ~/projekte/Foundation-Open-Voc-Segmentation-Models/singularity
-export SAM3_NIH_ROOT=/home/eker/projekte/data/NIH_Dataset
+export SAM3_NIH_ROOT=${HOME}/projekte/data/NIH_Dataset
 sbatch sam3_nih_sweep.sbatch
 ```
 
@@ -255,7 +255,7 @@ als Prompt für SAM/MedSAM verwendet.
 
 ```bash
 cd ~/projekte/Foundation-Open-Voc-Segmentation-Models/singularity
-export SAM3_SIIM_ROOT=/home/eker/projekte/data/SIIM_Dataset
+export SAM3_SIIM_ROOT=${HOME}/projekte/data/SIIM_Dataset
 sbatch sam3_siim.sbatch
 ```
 
@@ -296,7 +296,7 @@ Für den mit den alten SIIM-Beispielen vergleichbaren Box-Prompt-Modus:
 ```bash
 sbatch sam3_siim.sbatch \
   --prompt-mode box \
-  --output-dir /home/eker/projekte/Foundation-Open-Voc-Segmentation-Models/sam3_outputs/siim_box_gt \
+  --output-dir ${HOME}/projekte/Foundation-Open-Voc-Segmentation-Models/sam3_outputs/siim_box_gt \
   --save-examples 10
 ```
 
@@ -306,7 +306,7 @@ Für Text plus GT-Box:
 sbatch sam3_siim.sbatch \
   --prompt-mode text_box \
   --text-prompt "pneumothorax" \
-  --output-dir /home/eker/projekte/Foundation-Open-Voc-Segmentation-Models/sam3_outputs/siim_text_box_pneumothorax
+  --output-dir ${HOME}/projekte/Foundation-Open-Voc-Segmentation-Models/sam3_outputs/siim_text_box_pneumothorax
 ```
 
 ## 8. SIIM-Prompt-Sweep
@@ -316,7 +316,7 @@ GT-Box-Prompting und Text+Box:
 
 ```bash
 cd ~/projekte/Foundation-Open-Voc-Segmentation-Models/singularity
-export SAM3_SIIM_ROOT=/home/eker/projekte/data/SIIM_Dataset
+export SAM3_SIIM_ROOT=${HOME}/projekte/data/SIIM_Dataset
 sbatch sam3_siim_sweep.sbatch
 ```
 
